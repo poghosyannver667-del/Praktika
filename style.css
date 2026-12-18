@@ -1,0 +1,375 @@
+/* Գունային փոփոխականներ */
+:root {
+  --bg-color: #f6f8fb;
+  --surface-color: #ffffff;
+  --surface-soft: #f9fafc;
+  --text-color: #0f172a;
+  --muted-text: #64748b;
+  --primary-color: #1e40af;
+  --primary-light: #3b82f6;
+  --accent-color: #0f766e;
+  --accent-soft: #ccfbf1;
+  --sale-soft: #dbeafe;
+  --border-color: #e2e8f0;
+  --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 14px 30px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 42px rgba(15, 23, 42, 0.12);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+}
+
+/* Հիմնական զրոյացում */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Նրբաճաշակ ֆոն ամբողջ կայքի համար */
+body {
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+  color: var(--text-color);
+  line-height: 1.6;
+  background-color: var(--bg-color);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.09) 0%, transparent 40%),
+    radial-gradient(circle at 85% 18%, rgba(15, 118, 110, 0.08) 0%, transparent 40%),
+    linear-gradient(180deg, #f8fafd 0%, #f1f5f9 100%);
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Վերնագիր և նավիգացիա */
+header {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--primary-color);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.nav-links a {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--text-color);
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--primary-color);
+}
+
+/* Գլխավոր բաններ (Hero)՝ ֆոնային լուսանկարով և մուգ շերտով */
+.hero {
+  position: relative;
+  color: #ffffff;
+  padding: 92px 24px 106px;
+  text-align: center;
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.86) 0%, rgba(30, 58, 138, 0.78) 100%),
+    url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80") center / cover no-repeat;
+}
+
+.hero-tag {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #f8fafc;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.hero p {
+  max-width: 660px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  color: #e2e8f0;
+}
+
+/* Որոնման / ֆիլտրի վահանակ */
+.filter-bar {
+  max-width: 1060px;
+  margin: -46px auto 52px;
+  background-color: var(--surface-color);
+  padding: 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 14px;
+  position: relative;
+  z-index: 10;
+}
+
+.filter-bar select,
+.filter-bar input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--surface-soft);
+  color: var(--text-color);
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.filter-bar select:focus,
+.filter-bar input:focus {
+  outline: none;
+  background-color: var(--surface-color);
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+}
+
+.btn {
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+  color: #ffffff;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(30, 64, 175, 0.22);
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px rgba(30, 64, 175, 0.3);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Բաժնի վերնագիր և ցանց */
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px 76px;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+  font-size: 0.95rem;
+  color: var(--muted-text);
+}
+
+.properties-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+/* Գույքի քարտ */
+.property-card {
+  background-color: var(--surface-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.property-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: #cbd5e1;
+}
+
+.property-image-wrapper {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  background-color: #e2e8f0;
+}
+
+.property-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.property-card:hover .property-image-wrapper img {
+  transform: scale(1.04);
+}
+
+.badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  background-color: var(--sale-soft);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+}
+
+.badge.rent {
+  color: var(--accent-color);
+  background-color: var(--accent-soft);
+}
+
+.property-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.property-price {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  margin-bottom: 6px;
+}
+
+.property-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 6px;
+}
+
+.property-location {
+  font-size: 0.9rem;
+  color: var(--muted-text);
+  margin-bottom: 16px;
+}
+
+.property-meta {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #475569;
+}
+
+.property-meta span {
+  background-color: var(--surface-soft);
+  border: 1px solid var(--border-color);
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+/* Էջատակ (Footer) */
+footer {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #cbd5e1;
+  padding: 40px 24px;
+  text-align: center;
+  font-size: 0.92rem;
+}
+
+footer strong {
+  color: #ffffff;
+}
+
+/* Ադապտիվություն փոքր էկրանների համար */
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    font-size: 0.9rem;
+  }
+
+  .hero {
+    padding: 64px 18px 80px;
+  }
+
+  .filter-bar {
+    margin: -34px 16px 38px;
+    padding: 16px;
+  }
+
+  .container {
+    padding: 0 16px 60px;
+  }
+}

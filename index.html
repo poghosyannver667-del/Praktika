@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ՏունԱր — Անշարժ գույք Երևանում</title>
+  <style>
+    :root {
+      --bg-page: #f5f6f8;
+      --bg-card: #ffffff;
+      --bg-pill: #f1f3f6;
+      --ink: #181a1f;
+      --ink-soft: #5c6370;
+      --accent: #23498a;
+      --accent-dark: #193566;
+      --rent-bg: #e3f4f1;
+      --rent-ink: #146c5e;
+      --sale-bg: #e7eefb;
+      --sale-ink: #23498a;
+      --line: #e2e6ec;
+      --r-sm: 8px;
+      --r-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(at 8% 12%, rgba(35, 73, 138, 0.06) 0px, transparent 45%),
+        radial-gradient(at 92% 18%, rgba(20, 108, 94, 0.06) 0px, transparent 45%);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* վերևի շերտ */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .top-bar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 15px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand-name {
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .top-menu {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .top-menu a {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .top-menu a:hover {
+      color: var(--accent);
+    }
+
+    /* հիմնական բաններ */
+    .banner {
+      color: #fff;
+      text-align: center;
+      padding: 84px 22px 100px;
+      background:
+        linear-gradient(rgba(18, 24, 38, 0.78), rgba(18, 24, 38, 0.78)),
+        url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80") center / cover no-repeat;
+    }
+
+    .banner-pill {
+      display: inline-block;
+      font-size: 0.82rem;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      margin-bottom: 14px;
+    }
+
+    .banner h1 {
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .banner p {
+      max-width: 620px;
+      margin: 0 auto;
+      color: #e4e8ef;
+      font-size: 1.02rem;
+    }
+
+    /* որոնման տող */
+    .search-panel {
+      position: relative;
+      z-index: 10;
+      max-width: 1020px;
+      margin: -42px auto 48px;
+      padding: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      box-shadow: 0 12px 28px rgba(24, 26, 31, 0.08);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .search-panel select,
+    .search-panel input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      background: #fafbfc;
+      color: var(--ink);
+      font-size: 0.93rem;
+      font-family: inherit;
+    }
+
+    .search-panel select:focus,
+    .search-panel input:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--accent);
+    }
+
+    .search-btn {
+      width: 100%;
+      padding: 11px 18px;
+      border: none;
+      border-radius: var(--r-sm);
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.94rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .search-btn:hover {
+      background: var(--accent-dark);
+    }
+
+    /* ցուցակի բաժին */
+    .page-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px 72px;
+    }
+
+    .list-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .list-head h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+    }
+
+    .list-head span {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
+    .listings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 22px;
+    }
+
+    .card-box {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 12px rgba(24, 26, 31, 0.04);
+    }
+
+    .card-box:hover {
+      border-color: #c9d1dc;
+      box-shadow: 0 10px 22px rgba(24, 26, 31, 0.08);
+    }
+
+    .card-photo {
+      position: relative;
+      height: 210px;
+      background: #e7eaef;
+      overflow: hidden;
+    }
+
+    .card-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .deal-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 11px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--sale-bg);
+      color: var(--sale-ink);
+    }
+
+    .deal-tag.is-rent {
+      background: var(--rent-bg);
+      color: var(--rent-ink);
+    }
+
+    .card-info {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .price-text {
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .card-place {
+      font-size: 0.89rem;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+    }
+
+    .card-specs {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.83rem;
+      color: var(--ink-soft);
+    }
+
+    .card-specs span {
+      background: var(--bg-pill);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    /* ներքևի մաս */
+    .bottom-bar {
+      background: #171c26;
+      color: #cfd6e2;
+      text-align: center;
+      padding: 34px 20px;
+      font-size: 0.9rem;
+    }
+
+    .bottom-bar strong {
+      color: #fff;
+    }
+
+    @media (max-width: 768px) {
+      .top-bar-inner {
+        flex-direction: column;
+        gap: 10px;
+        padding: 13px 16px;
+      }
+
+      .top-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .banner {
+        padding: 62px 16px 76px;
+      }
+
+      .search-panel {
+        margin: -32px 14px 36px;
+        padding: 15px;
+      }
+
+      .page-wrap {
+        padding: 0 14px 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="#" class="brand-name">ՏունԱր</a>
+      <ul class="top-menu">
+        <li><a href="#listings">Հայտարարություններ</a></li>
+        <li><a href="#listings">Վաճառք</a></li>
+        <li><a href="#listings">Վարձակալություն</a></li>
+        <li><a href="#contacts">Կապ</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="banner">
+      <span class="banner-pill">Անշարժ գույքի հայտարարություններ</span>
+      <h1>Բնակարաններ և տարածքներ վաճառքի ու վարձակալության</h1>
+      <p>Ընտրիր հարմար բնակարան, առանձնատուն կամ գրասենյակ՝ ըստ վայրի և բյուջեի։</p>
+    </section>
+
+    <form class="search-panel">
+      <select name="deal">
+        <option value="all">Վաճառք և վարձակալություն</option>
+        <option value="sale">Վաճառք</option>
+        <option value="rent">Վարձակալություն</option>
+      </select>
+
+      <select name="type">
+        <option value="all">Բոլոր տեսակները</option>
+        <option value="apartment">Բնակարան</option>
+        <option value="house">Առանձնատուն</option>
+        <option value="commercial">Կոմերցիոն տարածք</option>
+      </select>
+
+      <input type="text" name="district" placeholder="Շրջան կամ փողոց" />
+      <input type="number" name="maxPrice" placeholder="Առավելագույն գին ($)" />
+      <button type="submit" class="search-btn">Որոնել</button>
+    </form>
+
+    <section id="listings" class="page-wrap">
+      <div class="list-head">
+        <h2>Առկա առաջարկներ</h2>
+        <span>Թարմ հայտարարություններ</span>
+      </div>
+
+      <div class="listings-grid">
+        <article class="card-box" data-deal="sale" data-type="apartment" data-district="Կենտրոն" data-price="185000">
+          <div class="card-photo">
+            <span class="deal-tag">Վաճառք</span>
+            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80" alt="Բնակարան Կենտրոնում" />
+          </div>
+          <div class="card-info">
+            <div class="price-text">$185,000</div>
+            <h3 class="card-title">3 սենյականոց բնակարան նոր շենքում</h3>
+            <p class="card-place">Երևան, Կենտրոն</p>
+            <div class="card-specs">
+              <span>92 մ²</span>
+              <span>3 սենյակ</span>
+              <span>8/14 հարկ</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-box" data-deal="rent" data-type="apartment" data-district="Արաբկիր" data-price="950">
+          <div class="card-photo">
+            <span class="deal-tag is-rent">Վարձակալություն</span>
+            <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80" alt="Բնակարան Արաբկիրում" />
+          </div>
+          <div class="card-info">
+            <div class="price-text">$950 / ամիս</div>
+            <h3 class="card-title">2 սենյականոց կահավորված բնակարան</h3>
+            <p class="card-place">Երևան, Արաբկիր</p>
+            <div class="card-specs">
+              <span>68 մ²</span>
+              <span>2 սենյակ</span>
+              <span>5/9 հարկ</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-box" data-deal="sale" data-type="house" data-district="Աջափնյակ" data-price="340000">
+          <div class="card-photo">
+            <span class="deal-tag">Վաճառք</span>
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80" alt="Առանձնատուն Աջափնյակում" />
+          </div>
+          <div class="card-info">
+            <div class="price-text">$340,000</div>
+            <h3 class="card-title">Առանձնատուն բակով և այգով</h3>
+            <p class="card-place">Երևան, Աջափնյակ</p>
+            <div class="card-specs">
+              <span>210 մ²</span>
+              <span>450 մ² հող</span>
+              <span>2 հարկ</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-box" data-deal="rent" data-type="commercial" data-district="Քանաքեռ-Զեյթուն" data-price="1400">
+          <div class="card-photo">
+            <span class="deal-tag is-rent">Վարձակալություն</span>
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80" alt="Գրասենյակային տարածք" />
+          </div>
+          <div class="card-info">
+            <div class="price-text">$1,400 / ամիս</div>
+            <h3 class="card-title">Գրասենյակային / կոմերցիոն տարածք</h3>
+            <p class="card-place">Երևան, Քանաքեռ-Զեյթուն</p>
+            <div class="card-specs">
+              <span>125 մ²</span>
+              <span>4 սենյակ</span>
+              <span>1-ին հարկ</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts" class="bottom-bar">
+    <p><strong>ՏունԱր</strong> • Հեռ․՝ +374 (10) 55-00-00 • info@tunar.am</p>
+  </footer>
+</body>
+</html>
